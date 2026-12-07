@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NDS Icon Extractor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button type="button" class="about-btn" onclick="aboutModal.showModal()">About</button>
+
+    <h2 class="page-title">DS / DSiWare / 3DS Icon Extractor</h2>
+
+    <label id="uploadBox" class="container upload-box" for="romInput">
+        <input id="romInput" type="file" accept=".nds,.dsi,.srl,.ids,.app,.bin,.3ds,.cci,.cxi,.cfa,.cia,.3dsx,.smdh">
+        <span class="upload-hint">Select or drop a DS, DSiWare, or 3DS file (.nds, .dsi, .cia, .3ds, .3dsx, .smdh)</span>
+    </label>
+
+    <div class="container preview-box">
+        <div class="preview-header">
+            <span>Preview</span>
+            <select id="sizeSelect" aria-label="Icon size">
+                <option value="32">32×32 (1x)</option>
+                <option value="64">64×64 (2x)</option>
+                <option value="128" selected>128×128 (4x)</option>
+                <option value="256">256×256 (8x)</option>
+                <option value="512">512×512 (16x)</option>
+            </select>
+        </div>
+
+        <div class="preview-stage">
+            <span id="previewPlaceholder" class="placeholder">No file loaded</span>
+            <canvas id="previewCanvas" width="128" height="128" hidden></canvas>
+        </div>
+
+        <span id="iconMeta" class="meta-text"></span>
+        <span id="errorMsg" class="error-text" role="alert"></span>
+    </div>
+
+    <button id="downloadBtn" type="button" class="download-btn" disabled>Download Icon</button>
+
+    <dialog id="aboutModal">
+        <div class="dialog-content">
+            <h3>About</h3>
+
+            <span>Extracts static DS icons (PNG), animated DSi/DSiWare icons (GIF), and 3DS icons (PNG) directly in your browser. Encrypted .3ds/.cxi files must be decrypted first; .cia files with an unencrypted Meta icon also work.</span>
+
+            <span>2026 OfficialJH</span>
+
+            <span>
+                <a href="https://www.officialjh.com/" target="_blank" rel="noopener noreferrer">Main Website</a>
+                |
+                <a href="https://github.com/OfficialJH/nds-icon-extractor" target="_blank" rel="noopener noreferrer">Source Code</a>
+            </span>
+
+            <button type="button" onclick="aboutModal.close()" autofocus>Close</button>
+        </div>
+    </dialog>
+
+    <script src="nds.js"></script>
+    <script src="3ds.js"></script>
+    <script src="gif.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
