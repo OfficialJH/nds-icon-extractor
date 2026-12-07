@@ -12,19 +12,19 @@
     <h2 class="page-title">DS / DSiWare / 3DS Icon Extractor</h2>
 
     <label id="uploadBox" class="container upload-box" for="romInput">
-        <input id="romInput" type="file" accept=".nds,.dsi,.srl,.ids,.app,.bin,.3ds,.cci,.cxi,.cfa,.cia,.3dsx,.smdh">
-        <span class="upload-hint">Select or drop a DS, DSiWare, or 3DS file (.nds, .dsi, .cia, .3ds, .3dsx, .smdh)</span>
+        <input id="romInput" type="file" accept=".nds,.dsi,.srl,.ids,.app,.bin,.3ds,.cci,.cxi,.cfa,.cia,.3dsx,.smdh" multiple>
+        <span class="upload-hint">Select or drop one or more DS, DSiWare, or 3DS files</span>
     </label>
 
     <div class="container preview-box">
         <div class="preview-header">
             <span>Preview</span>
             <select id="sizeSelect" aria-label="Icon size">
-                <option value="32">32×32 (1x)</option>
-                <option value="64">64×64 (2x)</option>
-                <option value="128" selected>128×128 (4x)</option>
-                <option value="256">256×256 (8x)</option>
-                <option value="512">512×512 (16x)</option>
+                <option value="1">32×32 (1x)</option>
+                <option value="2">64×64 (2x)</option>
+                <option value="4" selected>128×128 (4x)</option>
+                <option value="8">256×256 (8x)</option>
+                <option value="16">512×512 (16x)</option>
             </select>
         </div>
 
@@ -35,6 +35,17 @@
 
         <span id="iconMeta" class="meta-text"></span>
         <span id="errorMsg" class="error-text" role="alert"></span>
+    </div>
+
+    <div id="batchBox" class="container batch-box" hidden>
+        <div class="batch-header">
+            <span id="batchCount">Games</span>
+            <label class="individual-toggle">
+                <input id="individualSizesToggle" type="checkbox">
+                <span>Individual sizes</span>
+            </label>
+        </div>
+        <div id="batchList" class="batch-list"></div>
     </div>
 
     <button id="downloadBtn" type="button" class="download-btn" disabled>Download Icon</button>
@@ -60,6 +71,7 @@
     <script src="nds.js"></script>
     <script src="3ds.js"></script>
     <script src="gif.js"></script>
+    <script src="zip.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

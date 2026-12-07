@@ -87,6 +87,19 @@ select {
     cursor: pointer;
 }
 
+select:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+input[type="checkbox"] {
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
 :focus-visible {
     outline: 1px solid var(--text);
     outline-offset: -1px;
@@ -196,6 +209,85 @@ body > :not(.about-btn):not(dialog) {
     color: var(--accent);
     font-size: 13px;
     text-align: center;
+}
+
+.batch-box {
+    width: 100%;
+}
+
+.batch-box[hidden] {
+    display: none;
+}
+
+.batch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.individual-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.batch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.batch-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.batch-item-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    text-align: left;
+    font-size: 14px;
+}
+
+.batch-item.active .batch-item-btn {
+    border-color: var(--accent);
+}
+
+.batch-item-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.batch-item-tag {
+    flex-shrink: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.item-size-select {
+    flex-shrink: 0;
+    font-size: 14px;
+    padding: 6px 8px;
 }
 
 .download-btn {
